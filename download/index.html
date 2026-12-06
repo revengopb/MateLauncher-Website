@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<meta name="description" content="Download MateLauncher for Android.">
+<title>Download MateLauncher</title>
+
+<style>
+:root {
+  --bg:#080b14;
+  --surface:#101725;
+  --blue:#2878ff;
+  --cyan:#65c8ff;
+  --white:#f5f8ff;
+  --muted:#929fb5;
+  --border:#ffffff18;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(1050px,calc(100% - 36px));margin:auto}
+
+header{
+  border-bottom:1px solid var(--border);
+  background:#080b14ed;
+}
+nav{
+  min-height:75px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{font-size:21px;font-weight:950;letter-spacing:-1px}
+.logo span{color:var(--cyan)}
+.back{
+  color:#b8dcff;
+  font-size:13px;
+  font-weight:800;
+}
+main{padding:75px 0 100px}
+.eyebrow{
+  color:var(--cyan);
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+h1{
+  font-size:clamp(38px,7vw,62px);
+  letter-spacing:-3px;
+  line-height:1.1;
+  margin:14px 0;
+}
+h1 span{
+  background:linear-gradient(90deg,#65c8ff,#2878ff);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.intro{
+  max-width:600px;
+  color:var(--muted);
+  font-size:14px;
+}
+.download-card{
+  margin-top:40px;
+  padding:30px;
+  border:1px solid #438dff65;
+  border-radius:16px;
+  background:linear-gradient(130deg,#142c4d,#101725);
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+.app-icon{
+  width:75px;
+  height:75px;
+  border-radius:17px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  background:linear-gradient(145deg,#65c8ff,#2878ff);
+  color:white;
+  font-size:23px;
+  font-weight:950;
+}
+.info{flex:1}
+.info h2{font-size:23px}
+.info p{color:var(--muted);font-size:12px}
+.status{
+  color:#80e6b2;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.btn{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  padding:13px 21px;
+  border-radius:8px;
+  background:var(--blue);
+  color:white;
+  font-size:13px;
+  font-weight:900;
+  transition:.2s;
+}
+.btn:hover{background:#4990ff;transform:translateY(-2px)}
+.details{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:25px;
+}
+.detail{
+  padding:20px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  border-radius:11px;
+}
+.detail small{color:var(--muted);font-size:11px}
+.detail h3{font-size:14px;margin-top:5px}
+.note{
+  margin-top:25px;
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:var(--surface);
+  color:var(--muted);
+  font-size:12px;
+}
+.note strong{color:white}
+.community{
+  margin-top:50px;
+  padding:30px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  text-align:center;
+  background:#101725;
+}
+.community h2{font-size:23px}
+.community p{color:var(--muted);font-size:13px;margin:8px 0 20px}
+footer{
+  border-top:1px solid var(--border);
+  padding:25px 0;
+  color:#75849b;
+  font-size:11px;
+}
+.footer-row{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+@media(max-width:650px){
+  main{padding:55px 0 70px}
+  .download-card{flex-direction:column;align-items:flex-start}
+  .download-card .btn{width:100%}
+  .details{grid-template-columns:1fr}
+  h1{letter-spacing:-2px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="container">
+    <nav>
+      <a href="/" class="logo">MATE<span>LAUNCHER</span></a>
+      <a href="/" class="back">← Back to Home</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <div class="eyebrow">OFFICIAL DOWNLOADS</div>
+    <h1>Get <span>MateLauncher.</span></h1>
+    <p class="intro">
+      Download MateLauncher and experience Minecraft Java
+      Edition on your Android device.
+    </p>
+
+    <div class="download-card">
+      <div class="app-icon">MATE</div>
+
+      <div class="info">
+        <h2>MateLauncher</h2>
+        <p>Android · APK · GitHub Releases</p>
+        <div class="status">● ANDROID RELEASE</div>
+      </div>
+
+      <a class="btn"
+         href="https://github.com/revengopb/MateeLauncher/releases/tag/v1.0.0"
+         target="_blank" rel="noopener">
+        Download APK ↓
+      </a>
+    </div>
+
+    <div class="details">
+      <div class="detail">
+        <small>PLATFORM</small>
+        <h3>Android</h3>
+      </div>
+      <div class="detail">
+        <small>FILE TYPE</small>
+        <h3>APK</h3>
+      </div>
+      <div class="detail">
+        <small>RELEASE SOURCE</small>
+        <h3>GitHub</h3>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Before installing</strong><br>
+      Download the APK from the official GitHub release page.
+      Check the release information before installing.
+    </div>
+
+    <div class="community">
+      <h2>Need help?</h2>
+      <p>Join our Discord community for updates and support.</p>
+      <a class="btn"
+         href="https://discord.gg/wcNEvtkjWV"
+         target="_blank" rel="noopener">
+        Join Discord ↗
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <span>© 2026 MateLauncher</span>
+    <a href="https://github.com/revengopb/MateeLauncher">
+      GitHub
+    </a>
+  </div>
+</footer>
+</body>
+</html>

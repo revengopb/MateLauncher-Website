@@ -1,170 +1,429 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090812">
-<title>MateLauncher — Your Minecraft, Your Way</title>
-<meta name="description" content="Download MateLauncher for Android and Windows PC.">
+<meta name="theme-color" content="#070b14">
+<meta name="description" content="MateLauncher — Your Minecraft, Your Way.">
+<title>MateLauncher — Play Your Way</title>
 
 <style>
+:root {
+  --bg:#070b14;
+  --panel:#0d1728;
+  --blue:#2563eb;
+  --cyan:#65caff;
+  --text:#f4f7ff;
+  --muted:#9aa9c1;
+  --line:rgba(148,177,221,.15);
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:#090812;color:#f5f2ff;font-family:Inter,system-ui,Arial,sans-serif;line-height:1.6}
+body{
+  background:radial-gradient(ellipse at 50% -15%,#142c52,transparent 50%),var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,Arial,sans-serif;
+  line-height:1.6;
+}
 a{color:inherit;text-decoration:none}
-.container{width:min(1120px,90%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:rgba(9,8,18,.88);backdrop-filter:blur(16px);border-bottom:1px solid #252039}
-nav{min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.logo{font-size:23px;font-weight:900;letter-spacing:-.8px}
-.logo span{color:#a78bfa}
-.nav-links{display:flex;gap:25px;color:#b9b3ca;font-size:14px}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+
+/* NAVBAR */
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(7,11,20,.85);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+nav{
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand{
+  display:flex;align-items:center;gap:11px;
+  font-size:20px;font-weight:950;letter-spacing:-.7px;
+}
+.brand-icon{
+  width:39px;height:39px;
+  display:grid;place-items:center;
+  border-radius:12px;
+  background:linear-gradient(145deg,#60a5fa,#2563eb,#1646a5);
+  box-shadow:0 8px 28px #2563eb55;
+}
+.brand-name span{color:var(--cyan)}
+.nav-links{display:flex;gap:28px;color:#aab8ce;font-size:13px}
 .nav-links a:hover{color:white}
-.hero{padding:105px 0 90px;text-align:center}
-.tag{display:inline-block;padding:7px 14px;border:1px solid #514078;border-radius:30px;color:#c4b5fd;background:#19132b;font-size:12px;font-weight:700;letter-spacing:1px}
-h1{font-size:clamp(42px,8vw,76px);line-height:1.08;letter-spacing:-3px;margin:24px 0}
-h1 span{background:linear-gradient(90deg,#c4b5fd,#8b5cf6,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:#aaa3bd;max-width:620px;margin:auto;font-size:17px}
-.actions{margin-top:32px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
-.btn{padding:13px 23px;border-radius:10px;font-weight:800;display:inline-block;transition:.2s;font-size:14px}
-.btn-primary{background:#8b5cf6;color:white}
-.btn-primary:hover{background:#7543e8;transform:translateY(-2px)}
-.btn-secondary{border:1px solid #39314e;color:#eee9ff}
-.btn-secondary:hover{background:#19152a}
-.hero-note{margin-top:20px;color:#777087;font-size:12px}
-section{padding:75px 0}
-.section-title{text-align:center;font-size:34px;letter-spacing:-1px}
-.section-desc{text-align:center;color:#9992aa;margin:10px auto 38px;max-width:580px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.feature,.download-card{background:linear-gradient(145deg,#171326,#100e1b);border:1px solid #2b2440;border-radius:17px;padding:25px}
-.feature-icon{font-size:27px;margin-bottom:13px}
-.feature h3{margin-bottom:7px;font-size:17px}
-.feature p{color:#9f98b0;font-size:14px}
-.downloads{background:#0d0b17;border-top:1px solid #211b31;border-bottom:1px solid #211b31}
-.download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:760px;margin:0 auto}
-.download-card{text-align:center;padding:30px 20px}
-.platform-icon{font-size:42px;margin-bottom:12px}
-.download-card h3{font-size:21px}
-.download-card p{color:#9e97ad;font-size:13px;min-height:40px;margin:7px 0 18px}
-.download-card .btn{width:100%;padding:11px 8px}
-.available{color:#86efac;font-size:11px;font-weight:800;margin-bottom:10px}
-.coming{color:#c4b5fd;font-size:11px;font-weight:800;margin-bottom:10px}
-.faq{max-width:760px;margin:auto}
-details{border-bottom:1px solid #2b2440;padding:19px 4px}
-summary{cursor:pointer;font-weight:700}
-details p{color:#aaa3bd;font-size:14px;margin-top:12px}
-footer{border-top:1px solid #292239;padding:30px 0;color:#898298;font-size:13px}
-.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-footer a{color:#c4b5fd}
-@media(max-width:800px){.features{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){
-.nav-links{gap:12px;font-size:12px}
-.hero{padding:75px 0}
-h1{letter-spacing:-2px}
-.features,.download-grid{grid-template-columns:1fr}
-.section-title{font-size:28px}
+.nav-button{
+  padding:10px 16px;border-radius:10px;
+  background:var(--blue);font-size:13px;font-weight:800;
+}
+
+/* HERO */
+.hero{padding:100px 0 90px}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;
+  align-items:center;gap:45px;
+}
+.tag{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 13px;border-radius:30px;
+  border:1px solid #3b82f655;
+  background:#2563eb18;color:#9bcaff;
+  font-size:11px;font-weight:850;letter-spacing:1.4px;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:#55d6ff}
+h1{
+  margin:24px 0 18px;
+  font-size:clamp(48px,7vw,82px);
+  line-height:1;letter-spacing:-5px;font-weight:950;
+}
+h1 span{color:var(--cyan)}
+.hero-copy{max-width:530px;color:var(--muted);font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{
+  display:inline-flex;justify-content:center;align-items:center;
+  padding:13px 19px;border-radius:11px;
+  font-size:13px;font-weight:850;transition:.2s;
+}
+.primary{background:var(--blue);color:white;box-shadow:0 10px 30px #2563eb40}
+.primary:hover{background:#397cf4;transform:translateY(-2px)}
+.secondary{border:1px solid var(--line);background:#ffffff08;color:#dce8fb}
+.secondary:hover{background:#2563eb18}
+.micro{margin-top:18px;color:#73839d;font-size:11px}
+
+/* HERO VISUAL */
+.visual{
+  position:relative;min-height:390px;
+  display:grid;place-items:center;overflow:hidden;
+  border:1px solid #70a4eb30;border-radius:26px;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 39px,#ffffff09 40px),
+    repeating-linear-gradient(90deg,transparent 0 39px,#ffffff09 40px),
+    #0c1729;
+}
+.visual:before,.visual:after{
+  content:"";position:absolute;border:1px solid #60a5fa35;border-radius:50%;
+}
+.visual:before{width:310px;height:310px}
+.visual:after{width:230px;height:230px}
+.cube{
+  position:relative;z-index:2;width:145px;height:145px;
+  display:grid;place-items:center;border-radius:28px;
+  background:linear-gradient(145deg,#60a5fa,#2563eb 65%,#0e2d73);
+  border:1px solid #bfdbfe80;
+  box-shadow:0 25px 65px #2563eb70;
+  transform:rotate(-7deg);
+}
+.cube span{font-size:40px;font-weight:1000;letter-spacing:-3px}
+.float-label{
+  position:absolute;z-index:3;padding:10px 13px;
+  border:1px solid #97bef433;border-radius:12px;
+  background:#09111fcc;color:#dceaff;
+  font-size:11px;font-weight:800;
+}
+.label-one{top:50px;left:25px}
+.label-two{right:20px;bottom:65px}
+.label-three{left:35px;bottom:30px;color:#79d9ff}
+
+/* SECTIONS */
+section{padding:80px 0}
+.section-head{max-width:650px;margin:0 auto 38px;text-align:center}
+.kicker{color:#69caff;font-size:11px;font-weight:900;letter-spacing:2px}
+h2{margin-top:10px;font-size:clamp(30px,4vw,43px);letter-spacing:-1.8px}
+.section-head p{margin-top:12px;color:var(--muted);font-size:14px}
+
+/* FEATURES */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{
+  padding:24px;min-height:185px;
+  border:1px solid var(--line);border-radius:17px;
+  background:linear-gradient(145deg,#111d31,#0a111e);
+  transition:.2s;
+}
+.feature:hover{transform:translateY(-4px);border-color:#60a5fa66}
+.feature-icon{
+  width:42px;height:42px;display:grid;place-items:center;
+  border-radius:12px;margin-bottom:17px;
+  color:#8bdcff;background:#3b82f622;font-size:20px;
+}
+.feature h3{font-size:16px;margin-bottom:7px}
+.feature p{color:var(--muted);font-size:13px}
+
+/* DOWNLOADS */
+.download-section{
+  border-block:1px solid var(--line);
+  background:linear-gradient(180deg,#0f1b2f88,#070b14);
+}
+.platforms{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;max-width:820px;margin:auto;
+}
+.platform{
+  padding:30px;border:1px solid #75a4e533;
+  border-radius:20px;
+  background:linear-gradient(145deg,#111f35,#0b1322);
+}
+.platform-top{display:flex;justify-content:space-between;align-items:center}
+.platform-icon{font-size:28px}
+.status{
+  padding:5px 9px;border-radius:30px;
+  color:#8be3b1;background:#22c55e18;
+  font-size:9px;font-weight:900;
+}
+.status.soon{color:#a9caff;background:#3b82f622}
+.platform h3{margin-top:18px;font-size:23px}
+.platform p{min-height:44px;margin:7px 0 20px;color:var(--muted);font-size:13px}
+.platform .btn{width:100%}
+
+/* FAQ */
+.faq{max-width:780px;margin:auto}
+details{padding:18px 4px;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-size:14px;font-weight:800}
+details p{margin-top:10px;color:var(--muted);font-size:13px}
+
+/* COMMUNITY */
+.community{
+  padding:34px;display:flex;align-items:center;
+  justify-content:space-between;gap:24px;
+  border:1px solid #60a5fa33;border-radius:20px;
+  background:radial-gradient(ellipse at 90% 10%,#2563eb33,transparent 50%),#0d1728;
+}
+.community h2{font-size:27px}
+.community p{margin-top:7px;color:var(--muted);font-size:13px}
+
+/* FOOTER */
+footer{padding:28px 0;border-top:1px solid var(--line);color:#75849b;font-size:12px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.foot-links{display:flex;gap:20px}
+.foot a{color:#a8caff}
+
+/* MOBILE */
+@media(max-width:850px){
+  .hero-grid{grid-template-columns:1fr;gap:38px}
+  .features{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  nav{min-height:66px}
+  .nav-links{display:none}
+  .brand{font-size:17px}
+  .hero{padding:70px 0 60px}
+  h1{letter-spacing:-3px}
+  .hero-copy{font-size:14px}
+  .visual{min-height:285px}
+  .cube{width:112px;height:112px}
+  .cube span{font-size:34px}
+  .visual:before{width:250px;height:250px}
+  .visual:after{width:185px;height:185px}
+  .label-one{top:24px;left:14px}
+  .label-two{right:12px;bottom:48px}
+  .label-three{left:16px;bottom:18px}
+  section{padding:65px 0}
+  .features,.platforms{grid-template-columns:1fr}
+  .feature{min-height:auto}
+  .community{align-items:flex-start;flex-direction:column;padding:25px}
+  .foot{flex-direction:column}
 }
 </style>
 </head>
 
 <body>
+
 <header>
-<div class="container">
-<nav>
-<a class="logo" href="#">MATE<span>LAUNCHER</span></a>
-<div class="nav-links">
-<a href="#features">Features</a>
-<a href="#downloads">Downloads</a>
-<a href="#faq">FAQ</a>
-</div>
-</nav>
-</div>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#">
+        <span class="brand-icon">M</span>
+        <span class="brand-name">MATE<span>LAUNCHER</span></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://discord.gg/wcNEvtkjWV">Community</a>
+      </div>
+
+      <a class="nav-button" href="#downloads">Get MateLauncher ↗</a>
+    </nav>
+  </div>
 </header>
 
 <main>
+
 <section class="hero">
-<div class="container">
-<span class="tag">THE NEXT WAY TO PLAY</span>
-<h1>Your Minecraft.<br><span>Your Way.</span></h1>
-<p>Meet MateLauncher — a new way to experience Minecraft Java. Choose your platform and get ready for your next adventure.</p>
-<div class="actions">
-<a class="btn btn-primary" href="#downloads">Explore Downloads ↓</a>
-<a class="btn btn-secondary" href="https://github.com/revengopb/MateLauncher">View on GitHub ↗</a>
-</div>
-<div class="hero-note">Built for the Minecraft community.</div>
-</div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="tag"><span class="dot"></span> BUILT FOR YOUR NEXT ADVENTURE</div>
+
+      <h1>Minecraft.<br><span>Your way.</span></h1>
+
+      <p class="hero-copy">
+        Meet MateLauncher — your home for Minecraft Java on Android.
+        Pick your version, shape your experience, and jump into your next world.
+      </p>
+
+      <div class="actions">
+        <a class="btn primary" href="#downloads">Download MateLauncher ↓</a>
+        <a class="btn secondary" href="https://github.com/revengopb/MateeLauncher">Explore on GitHub ↗</a>
+      </div>
+
+      <p class="micro">Android available now · Windows edition in development</p>
+    </div>
+
+    <div class="visual">
+      <span class="float-label label-one">JAVA EDITION</span>
+      <div class="cube"><span>MATE</span></div>
+      <span class="float-label label-two">YOUR WORLD. YOUR RULES.</span>
+      <span class="float-label label-three">MATE LAUNCHER</span>
+    </div>
+  </div>
 </section>
 
 <section id="features">
-<div class="container">
-<h2 class="section-title">Made for your adventure</h2>
-<p class="section-desc">A launcher experience designed around customization and flexibility.</p>
-<div class="features">
-<div class="feature"><div class="feature-icon">⚡</div><h3>Performance focused</h3><p>A launcher experience with performance and usability in mind.</p></div>
-<div class="feature"><div class="feature-icon">🧩</div><h3>Mod support</h3><p>Explore the Minecraft modding ecosystem and customize your game.</p></div>
-<div class="feature"><div class="feature-icon">🎮</div><h3>Multiple versions</h3><p>Choose supported Minecraft versions for your adventures.</p></div>
-<div class="feature"><div class="feature-icon">🎨</div><h3>Custom experience</h3><p>A modern interface with a distinctive purple identity.</p></div>
-<div class="feature"><div class="feature-icon">🌍</div><h3>Community focused</h3><p>Made with Minecraft players and creators in mind.</p></div>
-<div class="feature"><div class="feature-icon">💜</div><h3>MateLauncher</h3><p>Your Minecraft journey, your way.</p></div>
-</div>
-</div>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">THE EXPERIENCE</div>
+      <h2>Everything starts here.</h2>
+      <p>A launcher made to bring your Minecraft Java experience together in one place.</p>
+    </div>
+
+    <div class="features">
+      <article class="feature">
+        <div class="feature-icon">⚡</div>
+        <h3>Performance-minded</h3>
+        <p>Designed with a focus on smooth gameplay and a responsive launcher experience.</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">▦</div>
+        <h3>Version selection</h3>
+        <p>Choose from available Minecraft versions and keep your adventures organized.</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">◇</div>
+        <h3>Modded gameplay</h3>
+        <p>Explore supported mod loaders and make your game your own.</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">▣</div>
+        <h3>Made for Android</h3>
+        <p>Bring Minecraft Java to your Android device with MateLauncher.</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">✦</div>
+        <h3>Your setup</h3>
+        <p>Build the Minecraft experience that fits the way you like to play.</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">◎</div>
+        <h3>Community driven</h3>
+        <p>Follow development, share feedback, and connect with other players.</p>
+      </article>
+    </div>
+  </div>
 </section>
 
-<section class="downloads" id="downloads">
-<div class="container">
-<h2 class="section-title">Choose your platform</h2>
-<p class="section-desc">Get MateLauncher for your device.</p>
+<section class="download-section" id="downloads">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">GET STARTED</div>
+      <h2>Choose your platform.</h2>
+      <p>Get MateLauncher on your device and start your next adventure.</p>
+    </div>
 
-<div class="download-grid">
-<div class="download-card">
-<div class="platform-icon">📱</div>
-<div class="available">● ANDROID DOWNLOAD</div>
-<h3>Android</h3>
-<p>Download the MateLauncher APK for your phone.</p>
-<a class="btn btn-primary" href="https://github.com/revengopb/MateeLauncher/releases/download/v1.0.0/MateLauncher-release.apk">Download APK</a>
-</div>
+    <div class="platforms">
+      <article class="platform">
+        <div class="platform-top">
+          <span class="platform-icon">📱</span>
+          <span class="status">● AVAILABLE NOW</span>
+        </div>
+        <h3>Android</h3>
+        <p>Download the MateLauncher APK for your Android phone or tablet.</p>
+        <a class="btn primary" href="https://github.com/revengopb/MateeLauncher/releases/download/v1.0.0/MateLauncher-Release.apk">
+          Download APK ↓
+        </a>
+      </article>
 
-<div class="download-card">
-<div class="platform-icon">🪟</div>
-<div class="coming">COMING SOON</div>
-<h3>Windows PC</h3>
-<p>Desktop edition for Windows computers.</p>
-<span class="btn btn-secondary">Coming Soon</span>
-</div>
-</div>
-</div>
+      <article class="platform">
+        <div class="platform-top">
+          <span class="platform-icon">🖥️</span>
+          <span class="status soon">IN DEVELOPMENT</span>
+        </div>
+        <h3>Windows</h3>
+        <p>The Windows edition is being worked on. Check back for release updates.</p>
+        <a class="btn secondary" href="https://github.com/revengopb/MateeLauncher/releases">
+          View release updates ↗
+        </a>
+      </article>
+    </div>
+  </div>
 </section>
 
 <section id="faq">
-<div class="container">
-<h2 class="section-title">Frequently asked questions</h2>
-<p class="section-desc">A few things you might want to know.</p>
-<div class="faq">
-<details>
-<summary>What is MateLauncher?</summary>
-<p>MateLauncher is a Minecraft Java launcher project. Features and platform support are being developed.</p>
-</details>
-<details>
-<summary>Which platforms are supported?</summary>
-<p>MateLauncher is being developed for Android and Windows PC.</p>
-</details>
-<details>
-<summary>Is MateLauncher free?</summary>
-<p>Check the official GitHub repository for project information and release details.</p>
-</details>
-<details>
-<summary>Where can I report an issue?</summary>
-<p>You can visit the MateLauncher GitHub repository and open an issue.</p>
-</details>
-</div>
-</div>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">NEED TO KNOW</div>
+      <h2>Frequently asked questions.</h2>
+      <p>Quick answers about the MateLauncher project.</p>
+    </div>
+
+    <div class="faq">
+      <details>
+        <summary>What is MateLauncher?</summary>
+        <p>MateLauncher is a launcher project for playing Minecraft Java on supported devices.</p>
+      </details>
+
+      <details>
+        <summary>Which platforms are available?</summary>
+        <p>The Android edition is available. The Windows edition is in development.</p>
+      </details>
+
+      <details>
+        <summary>Is MateLauncher free?</summary>
+        <p>Check the official releases page for current downloads and release information.</p>
+      </details>
+
+      <details>
+        <summary>Where can I get help or report a problem?</summary>
+        <p>Visit the GitHub repository to report issues, or join the community on Discord.</p>
+      </details>
+    </div>
+  </div>
 </section>
+
+<section style="padding-top:0">
+  <div class="wrap community">
+    <div>
+      <div class="kicker">JOIN THE COMMUNITY</div>
+      <h2>Be part of MateLauncher.</h2>
+      <p>Follow updates, share feedback, and meet the community.</p>
+    </div>
+    <a class="btn primary" href="https://discord.gg/wcNEvtkjWV">
+      Join our Discord ↗
+    </a>
+  </div>
+</section>
+
 </main>
 
 <footer>
-<div class="container footer-inner">
-<div>© 2026 MateLauncher. All rights reserved.</div>
-<div><a href="https://github.com/revengopb/MateLauncher">GitHub</a></div>
-</div>
+  <div class="wrap foot">
+    <div>© 2026 MateLauncher. Made for the Minecraft community.</div>
+    <div class="foot-links">
+      <a href="https://github.com/revengopb/MateeLauncher">GitHub</a>
+      <a href="https://discord.gg/wcNEvtkjWV">Discord</a>
+    </div>
+  </div>
 </footer>
+
 </body>
 </html>
